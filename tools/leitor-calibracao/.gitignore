@@ -1,0 +1,4 @@
+build/
+para-instalar/
+__pycache__/
+*.pyc
