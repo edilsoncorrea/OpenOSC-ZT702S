@@ -11,6 +11,24 @@ The ESP32-S3 images leave any PSRAM unused and run the application on one core. 
 
 ## Wiring
 
+> [!WARNING]
+> **ZT-702S, XE-702S and ANENG AOS02: do not use the 3V3 wiring below.** On these meters the **V** pad beside the
+> battery holder carries about **4.15 V** (the battery's voltage, up to 4.2 V when full), above the ESP32's 3.6 V
+> maximum. Connect V to the SuperMini's **5V** input, which goes through the module's regulator, and leave its 3V3 pin
+> unconnected. Measure V against G on your own unit first, with the meter on and off.
+>
+> | ESP32-C3 SuperMini | ESP32-S3 SuperMini | ZT-702S pad | MCU pin |
+> | --- | --- | --- | --- |
+> | GPIO4 | GPIO13 | **S** | PA14 (SWCLK) |
+> | GPIO3 | GPIO12 | **D** | PA13 (SWDIO) |
+> | GND | GND | **G** | |
+> | **5V**, not 3V3 | **5V**, not 3V3 | **V** | |
+>
+> Disconnect the module from the meter before plugging in its USB cable, so the USB 5 V does not feed back into the
+> meter. Details: [Wireless Module on the ZT-702S](../../boards/zt702s/README.md#wireless-module).
+
+The table below is for the ZT703S and ZT706S only.
+
 | ESP32-C3 SuperMini | ESP32-S3 SuperMini | ZT703S / ZT706S | Direction |
 | --- | --- | --- | --- |
 | GPIO4 | GPIO13 | SWCLK / PA14 | Instrument TX and wake signal |
@@ -18,7 +36,7 @@ The ESP32-S3 images leave any PSRAM unused and run the application on one core. 
 | 3V3 | 3V3 | VDD (about 3.0 V) | Power from the instrument |
 | GND | GND | GND | Common signal ground |
 
-Use 3.3 V logic. Connect the SuperMini's 3V3 pin directly to the instrument's VDD pad and connect their grounds. Switching off the instrument cuts power to the SuperMini.
+Use 3.3 V logic. On the ZT703S and ZT706S, connect the SuperMini's 3V3 pin directly to the instrument's VDD pad and connect their grounds. Switching off the instrument cuts power to the SuperMini.
 
 On both SuperMini targets, **GPIO1** provides an active-high 3.3 V PWM signal for an optional buzzer driver. Connect it to a suitable driver input, such as the optocoupler input used for the ZT706S bench. The instrument sends notes and rests over the same GPIO link. [Wireless buzzer commands](../../docs/SCPI_DESKTOP.md#wireless-module-commands)
 
